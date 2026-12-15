@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='32' y='42' font-size='28' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>DA</text></svg>">
+<meta property="og:title" content="Deborah Adetayo Adedigba | Data Scientist and AI Researcher">
+<meta property="og:description" content="Projects, publications, talks and experience.">
+<meta property="og:url" content="https://deborahadedigba.github.io">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deborah Adetayo Adedigba | Data Scientist and AI Researcher</title>
@@ -71,11 +75,22 @@
   .grid .card:nth-child(4n+2), main > section > .card:nth-of-type(3n+2) { border-left-color:#6d4fc2; }
   .grid .card:nth-child(4n+3), main > section > .card:nth-of-type(3n) { border-left-color:#e59a2f; }
   footer { padding-top:28px; }
+  /* one section at a time */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:28px; }
+  .stats a { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; text-decoration:none; color:var(--muted); }
+  .stats a:hover { border-color:var(--accent); }
+  .stats strong { display:block; font-size:2rem; color:var(--accent); }
+  nav a.active { color:#ffd27d; border-bottom:2px solid #ffd27d; }
+  .tabs main > section { display:none; background:none; box-shadow:none; clip-path:none; }
+  .tabs main > section.show { display:block; }
+  .tabs:not(.home) header { display:none; }
+  .tabs main { min-height:75vh; }
+  @media print { nav { display:none; } .tabs main > section, .tabs:not(.home) header { display:block; } .tabs:not(.home) header { display:flex; } }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#about">About</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+  <a href="#about">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
 </div></nav>
 
 <main class="wrap">
@@ -87,7 +102,10 @@
   <div class="buttons">
     <a href="https://github.com/DeborahAdedigba">GitHub</a>
     <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a>
+    <a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a>
+    <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a>
     <a class="mail" href="#contact">Email me</a>
+    <a href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a>
   </div>
   </div>
 </header>
@@ -98,6 +116,12 @@
   <p>My route here started with economics at Obafemi Awolowo University, followed by financial analysis and operations work in Nigeria. There I saw how good data changes everyday decisions, from cutting reporting time to keeping customers coming back. That took me to Southampton for an MSc in Applied AI and Data Science, which I completed with Distinction.</p>
   <p>My research focuses on deep learning for medical image analysis, including melanoma, tuberculosis and lung cancer. I've also published work on natural language processing, cryptocurrency forecasting, cloud scheduling and public health. I care about explainable AI, because a high score means little if people can't tell when to trust the model.</p>
   <p>I enjoy sharing what I learn. I speak at events, review papers for journals, mentor people finding their way into tech and research, and help organise the codebar Solent chapter.</p>
+  <div class="stats">
+    <a href="#publications"><strong>8</strong>publications</a>
+    <a href="#projects"><strong>4</strong>code projects</a>
+    <a href="#talks"><strong>9</strong>talks, delivered and upcoming</a>
+    <a href="#awards"><strong>2</strong>research awards</a>
+  </div>
 </section>
 
 <section id="projects">
@@ -132,6 +156,7 @@
 
 <section id="publications">
   <h2>Publications</h2>
+  <p><a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a></p>
   <h4>Medical imaging</h4>
   <div class="card">
     <h3><a href="https://journal.uthm.edu.my/index.php/jscdm/article/view/23538">Transformer-Based Ensemble Learning for Robust Multi-Class Melanoma Classification</a></h3>
@@ -152,8 +177,8 @@
 
   <h4>AI, NLP, finance and public health</h4>
   <div class="card">
-    <h3>Hybridized Self-Adaptive Memetic Optimization for Green Cloud Scheduling Using Cross-Domain Adaptation</h3>
-    <p class="tag">Discover Informatics, 2026</p>
+    <h3><a href="https://link.springer.com/article/10.1007/s44564-026-00005-2">Hybridized Self-Adaptive Memetic Optimization for Green Cloud Scheduling Using Cross-Domain Adaptation</a></h3>
+    <p class="tag">Discover Informatics, 2026 · Co-author</p>
   </div>
   <div class="card">
     <h3><a href="https://pure.solent.ac.uk/en/publications/machine-learning-approaches-to-cryptocurrency-trading-optimizatio/">Machine Learning Approaches to Cryptocurrency Trading Optimization: A Comparative Analysis of Predictive Models</a></h3>
@@ -290,7 +315,7 @@
 <section id="contact">
   <h2>Contact</h2>
   <p>I'm happy to hear about research collaborations, speaking invitations and mentoring.</p>
-  <p><a class="mail" href="#contact">Email me</a> · <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a> · <a href="https://github.com/DeborahAdedigba">GitHub</a></p>
+  <p><a class="mail" href="#contact">Email me</a> · <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a> · <a href="https://github.com/DeborahAdedigba">GitHub</a> · <a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a> · <a href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a></p>
 </section>
 
 <footer class="muted">The views on this site are my own and do not represent my employer.</footer>
@@ -299,6 +324,23 @@
   // Built here so the address is never written out on the page
   var address = ['adedigbaheritage16', 'gmail.com'].join('@');
   document.querySelectorAll('a.mail').forEach(function (a) { a.href = 'mailto:' + address; });
+</script>
+<script>
+  // Show one section at a time, chosen from the menu
+  var sections = document.querySelectorAll('main > section');
+  var links = document.querySelectorAll('nav a');
+  function showSection() {
+    var id = location.hash.slice(1);
+    if (!Array.prototype.some.call(sections, function (s) { return s.id === id; })) id = 'about';
+    sections.forEach(function (s) { s.classList.toggle('show', s.id === id); });
+    links.forEach(function (a) { a.classList.toggle('active', a.hash === '#' + id); });
+    document.body.classList.toggle('home', id === 'about');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  document.body.classList.add('tabs');
+  window.addEventListener('hashchange', showSection);
+  window.addEventListener('load', showSection);
+  showSection();
 </script>
 </body>
 </html>
