@@ -45,6 +45,32 @@
   .card { box-shadow:0 2px 10px rgba(0,0,0,.05); transition:transform .15s, border-color .15s; }
   .card:hover { transform:translateY(-2px); border-color:var(--accent); }
   @media (prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } html { scroll-behavior:auto; } }
+  .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .chips li { padding:5px 14px; border-radius:999px; font-size:.92rem; font-weight:600; border:1px solid transparent; }
+  .g1 li { background:#d9f0ec; color:#0b524d; }
+  .g2 li { background:#e9e2fa; color:#46308a; }
+  .g3 li { background:#fdeacc; color:#7a4a05; }
+  .g4 li { background:#dceafb; color:#174a80; }
+  .g5 li { background:#fbe0e8; color:#8a2447; }
+  /* theme */
+  :root { --bg:#eef6f5; --band:#e4eefb; --text:#172033; --muted:#52607a; --card:#ffffff; --line:#d5e3ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1520; --band:#121e2e; --text:#e8eef6; --muted:#a5b3c7; --card:#182536; --line:#2a3b52; }
+  }
+  body { background:var(--bg); overflow-x:hidden; }
+  nav { background:#0b2e3f; border-bottom:0; z-index:5; }
+  nav a { color:#d5f3ee; }
+  nav a:hover { color:#ffd27d; }
+  header { background:linear-gradient(135deg,#0b2e3f,#0f766e 55%,#6d4fc2); box-shadow:0 14px 34px rgba(11,46,63,.25); }
+  main > section { padding-top:44px; padding-bottom:44px; }
+  main > section:nth-of-type(even) { background:var(--band); box-shadow:0 0 0 100vmax var(--band); clip-path:inset(0 -100vmax); }
+  h2 { font-size:1.6rem; }
+  h2::after { width:64px; background:linear-gradient(90deg,#0f766e,#6d4fc2,#e59a2f); }
+  .card { border-left:5px solid #0f766e; }
+  .card:hover { border-color:var(--line); border-left-color:#e59a2f; }
+  .grid .card:nth-child(4n+2), main > section > .card:nth-of-type(3n+2) { border-left-color:#6d4fc2; }
+  .grid .card:nth-child(4n+3), main > section > .card:nth-of-type(3n) { border-left-color:#e59a2f; }
+  footer { padding-top:28px; }
 </style>
 </head>
 <body>
@@ -61,15 +87,17 @@
   <div class="buttons">
     <a href="https://github.com/DeborahAdedigba">GitHub</a>
     <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a>
-    <a href="mailto:adedigbaheritage16@gmail.com">Email me</a>
+    <a class="mail" href="#contact">Email me</a>
   </div>
   </div>
 </header>
 
 <section id="about">
   <h2>About me</h2>
-  <p>I'm a data scientist and published researcher with a background in economics and applied AI. My research focuses on deep learning for medical image analysis and computer vision, especially ensemble learning and transformer-based models for diagnosis.</p>
-  <p>I'm particularly interested in explainable AI and how it can support earlier disease detection and clinical decisions. A high score is a good start, but people also need to understand when a model can be trusted.</p>
+  <p>I'm a data scientist and published AI researcher who likes turning messy data into something people can actually use. I currently work at the Ministry of Defence, and outside work I research how AI can help with problems in health and beyond.</p>
+  <p>My route here started with economics at Obafemi Awolowo University, followed by financial analysis and operations work in Nigeria. There I saw how good data changes everyday decisions, from cutting reporting time to keeping customers coming back. That took me to Southampton for an MSc in Applied AI and Data Science, which I completed with Distinction.</p>
+  <p>My research focuses on deep learning for medical image analysis, including melanoma, tuberculosis and lung cancer. I've also published work on natural language processing, cryptocurrency forecasting, cloud scheduling and public health. I care about explainable AI, because a high score means little if people can't tell when to trust the model.</p>
+  <p>I enjoy sharing what I learn. I speak at events, review papers for journals, mentor people finding their way into tech and research, and help organise the codebar Solent chapter.</p>
 </section>
 
 <section id="projects">
@@ -129,7 +157,7 @@
   </div>
   <div class="card">
     <h3><a href="https://pure.solent.ac.uk/en/publications/machine-learning-approaches-to-cryptocurrency-trading-optimizatio/">Machine Learning Approaches to Cryptocurrency Trading Optimization: A Comparative Analysis of Predictive Models</a></h3>
-    <p class="tag">Discover Artificial Intelligence, 2025</p>
+    <p class="tag">Discover Artificial Intelligence, 2025 · First author</p>
   </div>
   <div class="card">
     <h3><a href="https://pure.solent.ac.uk/en/publications/context-aware-personalized-news-delivery-through-efficient-text-c/">Context-Aware Personalized News Delivery Through Efficient Text Classification of Sinhalese News Articles</a></h3>
@@ -137,7 +165,7 @@
   </div>
   <div class="card">
     <h3><a href="https://pure.solent.ac.uk/en/publications/a-comprehensive-analysis-of-alcohol-attributed-mortality-in-the-u/">A Comprehensive Analysis of Alcohol-Attributed Mortality in the United States</a></h3>
-    <p class="tag">ICCDA 2024, IEEE</p>
+    <p class="tag">ICCDA 2024, IEEE · First author</p>
   </div>
 </section>
 
@@ -198,7 +226,7 @@
   <div class="card">
     <h3>MSc Applied AI and Data Science, Distinction</h3>
     <p class="tag">Solent University, Southampton · September 2023 to March 2025</p>
-    <p>Office for Students scholarship award. Dissertation (83%): <em>Automated Skin Lesion Analysis for Early Melanoma Detection: A Computer Vision Approach</em>.</p>
+    <p>Office for Students scholarship award. Dissertation: <em>Automated Skin Lesion Analysis for Early Melanoma Detection: A Computer Vision Approach</em>.</p>
     <p>Modules included deep learning, machine learning and data mining, computer vision, applied AI in business, and advanced analytics and visualisation.</p>
   </div>
   <div class="card">
@@ -209,11 +237,16 @@
 
 <section id="skills">
   <h2>Skills</h2>
-  <div class="grid">
-    <div class="card"><h3>AI and machine learning</h3><p>CNNs, Vision Transformers, U-Net, transfer learning, ensembles, NLP, explainable AI, time series, classification and regression</p></div>
-    <div class="card"><h3>Programming</h3><p>Python (TensorFlow, Keras, PyTorch, scikit-learn, OpenCV, pandas, NumPy), R, SQL, Git and GitHub</p></div>
-    <div class="card"><h3>Data and research</h3><p>Power BI, Tableau, Matplotlib, Seaborn, Streamlit, Jupyter, experimental design, model evaluation, cross-validation</p></div>
-  </div>
+  <h4>AI and machine learning</h4>
+  <ul class="chips g1"><li>CNNs</li><li>Vision Transformers</li><li>U-Net</li><li>Transfer learning</li><li>Ensembles</li><li>NLP</li><li>Explainable AI</li><li>Time series</li><li>Classification</li><li>Regression</li></ul>
+  <h4>Programming</h4>
+  <ul class="chips g2"><li>Python</li><li>R</li><li>SQL</li><li>Git</li><li>GitHub</li></ul>
+  <h4>Python libraries</h4>
+  <ul class="chips g3"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>pandas</li><li>NumPy</li></ul>
+  <h4>Data visualisation and apps</h4>
+  <ul class="chips g4"><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
+  <h4>Research methods</h4>
+  <ul class="chips g5"><li>Experimental design</li><li>Model evaluation</li><li>Cross-validation</li><li>Jupyter</li></ul>
 </section>
 
 <section id="talks">
@@ -257,10 +290,15 @@
 <section id="contact">
   <h2>Contact</h2>
   <p>I'm happy to hear about research collaborations, speaking invitations and mentoring.</p>
-  <p><a href="mailto:adedigbaheritage16@gmail.com">adedigbaheritage16@gmail.com</a> · <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a> · <a href="https://github.com/DeborahAdedigba">GitHub</a></p>
+  <p><a class="mail" href="#contact">Email me</a> · <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a> · <a href="https://github.com/DeborahAdedigba">GitHub</a></p>
 </section>
 
 <footer class="muted">The views on this site are my own and do not represent my employer.</footer>
 </main>
+<script>
+  // Built here so the address is never written out on the page
+  var address = ['adedigbaheritage16', 'gmail.com'].join('@');
+  document.querySelectorAll('a.mail').forEach(function (a) { a.href = 'mailto:' + address; });
+</script>
 </body>
 </html>
