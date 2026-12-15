@@ -86,11 +86,24 @@
   .tabs:not(.home) header { display:none; }
   .tabs main { min-height:75vh; }
   @media print { nav { display:none; } .tabs main > section, .tabs:not(.home) header { display:block; } .tabs:not(.home) header { display:flex; } }
+  .sub { margin-top:48px; }
+  .sub > .card:nth-of-type(even) { border-left-color:#6d4fc2; }
+  .soon { display:inline-block; background:#fdeacc; color:#7a4a05; border-radius:999px; padding:0 9px; font-weight:700; margin-right:6px; }
+  .btn { display:inline-block; border:1px solid var(--accent); border-radius:8px; padding:4px 12px; text-decoration:none; font-weight:600; font-size:.9rem; }
+  .btn:hover { background:var(--accent); color:var(--card); }
+  .grid .card { display:flex; flex-direction:column; align-items:flex-start; }
+  @media (max-width:600px) { nav .wrap { flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; } h1 { font-size:1.8rem; } header { padding:26px 20px; } }
+  @media (min-width:640px) { .grid.two { grid-template-columns:repeat(2,1fr); } }
+  header .buttons a.primary { background:#fff; color:#0b2e3f; border-color:#fff; }
+  header .buttons a.primary:hover { background:#ffd27d; border-color:#ffd27d; }
+  a.card.link { text-decoration:none; color:var(--text); }
+  a:focus-visible { outline:3px solid #e59a2f; outline-offset:2px; }
+  footer { border-top:1px solid var(--line); margin-top:24px; }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#about">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+  <a href="#about">Home</a><a href="#experience">Experience and Education</a><a href="#projects">Projects and Skills</a><a href="#publications">Publications</a><a href="#talks">Talks, Awards and Community</a><a href="#contact">Contact</a>
 </div></nav>
 
 <main class="wrap">
@@ -105,7 +118,7 @@
     <a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a>
     <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a>
     <a class="mail" href="#contact">Email me</a>
-    <a href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a>
+    <a class="primary" href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a>
   </div>
   </div>
 </header>
@@ -120,38 +133,51 @@
     <a href="#publications"><strong>8</strong>publications</a>
     <a href="#projects"><strong>4</strong>code projects</a>
     <a href="#talks"><strong>9</strong>talks, delivered and upcoming</a>
-    <a href="#awards"><strong>2</strong>research awards</a>
+    <a href="#talks"><strong>2</strong>research awards</a>
   </div>
 </section>
 
 <section id="projects">
   <h2>Projects</h2>
-  <div class="grid">
+  <div class="grid two">
     <div class="card">
       <h3>Automated Melanoma Detection System</h3>
       <p class="tag">January 2025 · TensorFlow, Keras, OpenCV, Streamlit</p>
       <p>Combines ResNet50, VGG16 and EfficientNetB4 with U-Net lesion segmentation, in an app that classifies skin images in real time.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Melanoma-Detection_App">View code</a></p>
+      <p><a href="https://github.com/DeborahAdedigba/Melanoma-Detection_App" class="btn">View code on GitHub</a></p>
     </div>
     <div class="card">
       <h3>Public Health Analytics Dashboard</h3>
       <p class="tag">May 2024 · Python, ensemble models</p>
       <p>Predictive modelling of alcohol-related mortality, with visualisations to explore the patterns.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Alcohol_Deaths_Analysis">View code</a></p>
+      <p><a href="https://github.com/DeborahAdedigba/Alcohol_Deaths_Analysis" class="btn">View code on GitHub</a></p>
     </div>
     <div class="card">
       <h3>Soligence: Cryptocurrency Price Prediction</h3>
       <p class="tag">March 2024 · Matplotlib, Seaborn</p>
       <p>Regression and time-series forecasting of cryptocurrency prices, presented through visual dashboards.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Soligence_App">View code</a></p>
+      <p><a href="https://github.com/DeborahAdedigba/Soligence_App" class="btn">View code on GitHub</a></p>
     </div>
     <div class="card">
       <h3>NLP Chatbot</h3>
       <p class="tag">December 2023 · TensorFlow, Tkinter</p>
       <p>A conversational assistant with a desktop interface that reached 92% intent accuracy.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Michade-Chatbot">View code</a></p>
+      <p><a href="https://github.com/DeborahAdedigba/Michade-Chatbot" class="btn">View code on GitHub</a></p>
     </div>
   </div>
+<div class="sub" id="skills-part">
+  <h2>Skills</h2>
+  <h4>AI and machine learning</h4>
+  <ul class="chips g1"><li>CNNs</li><li>Vision Transformers</li><li>U-Net</li><li>Transfer learning</li><li>Ensembles</li><li>NLP</li><li>Explainable AI</li><li>Time series</li><li>Classification</li><li>Regression</li></ul>
+  <h4>Programming</h4>
+  <ul class="chips g2"><li>Python</li><li>R</li><li>SQL</li><li>Git</li><li>GitHub</li></ul>
+  <h4>Python libraries</h4>
+  <ul class="chips g3"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>pandas</li><li>NumPy</li></ul>
+  <h4>Data visualisation and apps</h4>
+  <ul class="chips g4"><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
+  <h4>Research methods</h4>
+  <ul class="chips g5"><li>Experimental design</li><li>Model evaluation</li><li>Cross-validation</li><li>Jupyter</li></ul>
+</div>
 </section>
 
 <section id="publications">
@@ -244,9 +270,7 @@
       <li>Automated reporting with Python and Tableau, cutting reporting time by 20%.</li>
     </ul>
   </div>
-</section>
-
-<section id="education">
+<div class="sub" id="education-part">
   <h2>Education</h2>
   <div class="card">
     <h3>MSc Applied AI and Data Science, Distinction</h3>
@@ -258,25 +282,12 @@
     <h3>BSc Economics</h3>
     <p class="tag">Obafemi Awolowo University, Nigeria · September 2015 to July 2019</p>
   </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <h4>AI and machine learning</h4>
-  <ul class="chips g1"><li>CNNs</li><li>Vision Transformers</li><li>U-Net</li><li>Transfer learning</li><li>Ensembles</li><li>NLP</li><li>Explainable AI</li><li>Time series</li><li>Classification</li><li>Regression</li></ul>
-  <h4>Programming</h4>
-  <ul class="chips g2"><li>Python</li><li>R</li><li>SQL</li><li>Git</li><li>GitHub</li></ul>
-  <h4>Python libraries</h4>
-  <ul class="chips g3"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>pandas</li><li>NumPy</li></ul>
-  <h4>Data visualisation and apps</h4>
-  <ul class="chips g4"><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
-  <h4>Research methods</h4>
-  <ul class="chips g5"><li>Experimental design</li><li>Model evaluation</li><li>Cross-validation</li><li>Jupyter</li></ul>
+</div>
 </section>
 
 <section id="talks">
   <h2>Talks</h2>
-  <h4>Upcoming</h4>
+  <h4>Coming up</h4>
   <div class="card"><h3>Who Shapes the Future of AI? Women, Innovation and Technical Leadership</h3><p class="tag">Invited speaker, Utiva Women in AI (virtual), 22 December 2026</p></div>
   <div class="card"><h3>Who Is AI Built For? Women, Representation, and Trust in Healthcare AI</h3><p class="tag">GatherVerse SHE Summit, January 2027</p></div>
   <div class="card"><h3>What Never Makes It Into the Data: AI, Human Knowledge and the Risk of Repeating Ourselves</h3><p class="tag">GatherVerse AI Summit, February 2027</p></div>
@@ -287,35 +298,37 @@
   <div class="card"><h3>AI for tuberculosis diagnosis</h3><p class="tag">SITWE 2025</p></div>
   <div class="card"><h3>AI for early melanoma detection</h3><p class="tag">BCSWomen Lovelace Colloquium, University of Glasgow, April 2025 (poster)</p></div>
   <div class="card"><h3>Alcohol-attributed mortality in the United States</h3><p class="tag">ICCDA 2024</p></div>
-</section>
-
-<section id="awards">
-  <h2>Awards and community</h2>
-  <div class="card">
-    <h3>Awards</h3>
-    <ul>
-      <li>Best Paper Award, SITWE 2025, for tuberculosis detection research</li>
-      <li>Joint 2nd Place, MSc category, BCSWomen Lovelace Colloquium, University of Glasgow, April 2025 (poster on early melanoma detection)</li>
-    </ul>
+<div class="sub" id="awards-part">
+  <h2>Awards</h2>
+  <div class="grid">
+    <div class="card"><h3>Best Paper Award</h3><p class="tag">SITWE 2025, tuberculosis detection research</p></div>
+    <div class="card"><h3>Joint 2nd Place, MSc category</h3><p class="tag">BCSWomen Lovelace Colloquium, University of Glasgow, April 2025</p></div>
   </div>
-  <div class="card">
-    <h3>Community and leadership</h3>
-    <ul>
-      <li>Peer reviewer for academic journals</li>
-      <li>Organiser, codebar Solent chapter</li>
-      <li>Mentorship at RTC</li>
-      <li>Mentor through WiDSW and an AI Mentorship Programme</li>
-      <li>Judge, open//Build 2026 hackathon</li>
-      <li>MSc Course Representative, Solent University, 2023 to 2025</li>
-      <li>Coordinator, Annual Economics Students' Conference, 2018 (200+ attendees)</li>
-    </ul>
+</div>
+<div class="sub" id="community-part">
+  <h2>Community and leadership</h2>
+  <div class="grid">
+    <div class="card"><h3>Organiser</h3><p class="tag">codebar Solent chapter</p></div>
+    <div class="card"><h3>Mentor</h3><p class="tag">RTC, WiDS Worldwide and an AI Mentorship Programme</p></div>
+    <div class="card"><h3>Peer reviewer</h3><p class="tag">Academic journals</p></div>
+    <div class="card"><h3>Judge</h3><p class="tag">SCUDEM and the open//Build 2026 hackathon</p></div>
+    <div class="card"><h3>Course Representative</h3><p class="tag">MSc, Solent University, 2023 to 2025</p></div>
+    <div class="card"><h3>Conference Coordinator</h3><p class="tag">Annual Economics Students' Conference, 2018, 200+ attendees</p></div>
   </div>
+</div>
 </section>
 
 <section id="contact">
-  <h2>Contact</h2>
+  <h2>Get in touch</h2>
   <p>I'm happy to hear about research collaborations, speaking invitations and mentoring.</p>
-  <p><a class="mail" href="#contact">Email me</a> · <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a> · <a href="https://github.com/DeborahAdedigba">GitHub</a> · <a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a> · <a href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a></p>
+  <div class="grid two">
+    <a class="card link" href="#contact" data-mail><h3>Email me</h3><p class="tag">Opens your email app</p></a>
+    <a class="card link" href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/"><h3>LinkedIn</h3><p class="tag">Connect with me</p></a>
+    <a class="card link" href="https://github.com/DeborahAdedigba"><h3>GitHub</h3><p class="tag">Browse my code</p></a>
+    <a class="card link" href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en"><h3>Google Scholar</h3><p class="tag">Publications and citations</p></a>
+    <a class="card link" href="https://www.researchgate.net/profile/Deborah-Adedigba"><h3>ResearchGate</h3><p class="tag">Research profile</p></a>
+    <a class="card link" href="cv.pdf" download="Deborah_Adedigba_CV.pdf"><h3>Download CV</h3><p class="tag">PDF</p></a>
+  </div>
 </section>
 
 <footer class="muted">The views on this site are my own and do not represent my employer.</footer>
@@ -323,7 +336,7 @@
 <script>
   // Built here so the address is never written out on the page
   var address = ['adedigbaheritage16', 'gmail.com'].join('@');
-  document.querySelectorAll('a.mail').forEach(function (a) { a.href = 'mailto:' + address; });
+  document.querySelectorAll('a.mail, a[data-mail]').forEach(function (a) { a.href = 'mailto:' + address; });
 </script>
 <script>
   // Show one section at a time, chosen from the menu
