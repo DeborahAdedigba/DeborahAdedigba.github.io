@@ -1,361 +1,1344 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='32' y='42' font-size='28' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>DA</text></svg>">
-<meta property="og:title" content="Deborah Adetayo Adedigba | Data Scientist and AI Researcher">
-<meta property="og:description" content="Projects, publications, talks and experience.">
-<meta property="og:url" content="https://deborahadedigba.github.io">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deborah Adetayo Adedigba | Data Scientist and AI Researcher</title>
-<meta name="description" content="Data scientist and published AI researcher working on deep learning for medical imaging, NLP and analytics.">
-<style>
-  :root { --bg:#fbfaf8; --text:#1f2328; --muted:#5d646d; --accent:#0f6b66; --card:#fff; --line:#e4e1da; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#121416; --text:#e9e7e3; --muted:#a3a9b0; --accent:#5cc4bc; --card:#1a1d20; --line:#2d3136; }
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
-  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; flex-wrap:wrap; gap:4px 18px; padding-top:10px; padding-bottom:10px; }
-  nav a { text-decoration:none; font-weight:600; font-size:.92rem; }
-  a { color:var(--accent); }
-  header { padding-top:56px; }
-  h1 { font-size:2.3rem; line-height:1.2; margin:0 0 8px; }
-  h2 { font-size:1.35rem; margin:0 0 16px; padding-bottom:6px; border-bottom:1px solid var(--line); }
-  h3 { font-size:1.03rem; margin:0 0 4px; line-height:1.4; }
-  h4 { margin:24px 0 10px; font-size:.95rem; color:var(--muted); }
-  section { padding-top:56px; scroll-margin-top:30px; }
-  .muted { color:var(--muted); }
-  .buttons a { display:inline-block; margin:8px 8px 0 0; padding:8px 16px; border:1px solid var(--accent); border-radius:8px; text-decoration:none; font-weight:600; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
-  .grid .card { margin:0; }
-  .card p { margin:6px 0 0; }
-  .card ul { margin:8px 0 0; padding-left:20px; }
-  .tag { font-size:.82rem; color:var(--muted); }
-  footer { padding-top:56px; padding-bottom:40px; font-size:.9rem; }
-  /* polish */
-  header { margin-top:28px; padding:36px 32px; border-radius:18px; background:linear-gradient(135deg,#0f4c5c,#0f766e 60%,#2a9d8f); color:#fff; display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
-  header .intro { flex:1 1 320px; }
-  header .muted { color:#e2f4f1; margin:0 0 6px; }
-  header .buttons a { color:#fff; border-color:rgba(255,255,255,.7); }
-  header .buttons a:hover { background:#fff; color:#0f4c5c; }
-  .photo { width:170px; height:170px; border-radius:50%; object-fit:cover; object-position:center top; border:5px solid rgba(255,255,255,.85); box-shadow:0 8px 24px rgba(0,0,0,.25); }
-  h2 { border-bottom:0; }
-  h2::after { content:""; display:block; width:48px; height:4px; border-radius:2px; background:var(--accent); margin-top:6px; }
-  .card { box-shadow:0 2px 10px rgba(0,0,0,.05); transition:transform .15s, border-color .15s; }
-  .card:hover { transform:translateY(-2px); border-color:var(--accent); }
-  @media (prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } html { scroll-behavior:auto; } }
-  .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-  .chips li { padding:5px 14px; border-radius:999px; font-size:.92rem; font-weight:600; border:1px solid transparent; }
-  .g1 li { background:#d9f0ec; color:#0b524d; }
-  .g2 li { background:#e9e2fa; color:#46308a; }
-  .g3 li { background:#fdeacc; color:#7a4a05; }
-  .g4 li { background:#dceafb; color:#174a80; }
-  .g5 li { background:#fbe0e8; color:#8a2447; }
-  /* theme */
-  :root { --bg:#eef6f5; --band:#e4eefb; --text:#172033; --muted:#52607a; --card:#ffffff; --line:#d5e3ea; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0d1520; --band:#121e2e; --text:#e8eef6; --muted:#a5b3c7; --card:#182536; --line:#2a3b52; }
-  }
-  body { background:var(--bg); overflow-x:hidden; }
-  nav { background:#0b2e3f; border-bottom:0; z-index:5; }
-  nav a { color:#d5f3ee; }
-  nav a:hover { color:#ffd27d; }
-  header { background:linear-gradient(135deg,#0b2e3f,#0f766e 55%,#6d4fc2); box-shadow:0 14px 34px rgba(11,46,63,.25); }
-  main > section { padding-top:44px; padding-bottom:44px; }
-  main > section:nth-of-type(even) { background:var(--band); box-shadow:0 0 0 100vmax var(--band); clip-path:inset(0 -100vmax); }
-  h2 { font-size:1.6rem; }
-  h2::after { width:64px; background:linear-gradient(90deg,#0f766e,#6d4fc2,#e59a2f); }
-  .card { border-left:5px solid #0f766e; }
-  .card:hover { border-color:var(--line); border-left-color:#e59a2f; }
-  .grid .card:nth-child(4n+2), main > section > .card:nth-of-type(3n+2) { border-left-color:#6d4fc2; }
-  .grid .card:nth-child(4n+3), main > section > .card:nth-of-type(3n) { border-left-color:#e59a2f; }
-  footer { padding-top:28px; }
-  /* one section at a time */
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:28px; }
-  .stats a { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; text-decoration:none; color:var(--muted); }
-  .stats a:hover { border-color:var(--accent); }
-  .stats strong { display:block; font-size:2rem; color:var(--accent); }
-  nav a.active { color:#ffd27d; border-bottom:2px solid #ffd27d; }
-  .tabs main > section { display:none; background:none; box-shadow:none; clip-path:none; }
-  .tabs main > section.show { display:block; }
-  .tabs:not(.home) header { display:none; }
-  .tabs main { min-height:75vh; }
-  @media print { nav { display:none; } .tabs main > section, .tabs:not(.home) header { display:block; } .tabs:not(.home) header { display:flex; } }
-  .sub { margin-top:48px; }
-  .sub > .card:nth-of-type(even) { border-left-color:#6d4fc2; }
-  .soon { display:inline-block; background:#fdeacc; color:#7a4a05; border-radius:999px; padding:0 9px; font-weight:700; margin-right:6px; }
-  .btn { display:inline-block; border:1px solid var(--accent); border-radius:8px; padding:4px 12px; text-decoration:none; font-weight:600; font-size:.9rem; }
-  .btn:hover { background:var(--accent); color:var(--card); }
-  .grid .card { display:flex; flex-direction:column; align-items:flex-start; }
-  @media (max-width:600px) { nav .wrap { flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; } h1 { font-size:1.8rem; } header { padding:26px 20px; } }
-  @media (min-width:640px) { .grid.two { grid-template-columns:repeat(2,1fr); } }
-  header .buttons a.primary { background:#fff; color:#0b2e3f; border-color:#fff; }
-  header .buttons a.primary:hover { background:#ffd27d; border-color:#ffd27d; }
-  a.card.link { text-decoration:none; color:var(--text); }
-  a:focus-visible { outline:3px solid #e59a2f; outline-offset:2px; }
-  footer { border-top:1px solid var(--line); margin-top:24px; }
-  .card ul.chips { margin-top:10px; padding-left:0; gap:6px; }
-  .card .chips li { font-size:.84rem; padding:3px 11px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Deborah Adetayo Adedigba | Data Scientist & AI Researcher</title>
+  <meta name="description" content="Deborah Adetayo Adedigba is a Data Scientist and published AI researcher working across applied AI, medical imaging, machine learning and responsible AI.">
+  <meta name="author" content="Deborah Adetayo Adedigba">
+  <meta name="theme-color" content="#14283d">
+
+  <link rel="canonical" href="https://deborahadedigba.github.io/">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314283d'/><text x='32' y='42' font-size='28' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'>DA</text></svg>">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deborah Adetayo Adedigba | Data Scientist & AI Researcher">
+  <meta property="og:description" content="Applied AI, data science, research, publications and professional contributions.">
+  <meta property="og:url" content="https://deborahadedigba.github.io/">
+
+  <meta name="color-scheme" content="light dark">
+
+  <style>
+    /* ---------------------------------
+       1. DESIGN SYSTEM
+    --------------------------------- */
+
+    :root {
+      color-scheme: light;
+
+      --bg: #f8f7f3;
+      --surface: #ffffff;
+      --surface-alt: #f0f2ef;
+      --text: #202c38;
+      --muted: #64717c;
+      --accent: #24766e;
+      --accent-dark: #185b55;
+      --navy: #14283d;
+      --gold: #c99a51;
+      --line: #e4e5df;
+
+      --radius: 14px;
+      --shadow: 0 5px 22px rgba(20,40,61,.045);
+      --max-width: 1080px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #101923;
+        --surface: #182532;
+        --surface-alt: #202f3d;
+        --text: #edf1f3;
+        --muted: #aab7c2;
+        --accent: #78c2b7;
+        --accent-dark: #9bd6cc;
+        --navy: #101d2a;
+        --gold: #e0b56e;
+        --line: #30404e;
+        --shadow: 0 5px 22px rgba(0,0,0,.15);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 Inter, "Segoe UI", system-ui, sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 7px 0 10px;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ---------------------------------
+       2. NAVIGATION
+    --------------------------------- */
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: #dbe7e9;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: .87rem;
+      font-weight: 600;
+      padding: 23px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #f0ca89;
+      border-color: #f0ca89;
+    }
+
+    /* ---------------------------------
+       3. HERO
+    --------------------------------- */
+
+    .hero {
+      padding: 85px 0 65px;
+    }
+
+    .hero-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 20px;
+      padding: clamp(28px, 6vw, 65px);
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      align-items: center;
+      gap: 45px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      right: -120px;
+      bottom: -180px;
+      pointer-events: none;
+    }
+
+    .hero .eyebrow {
+      color: #b4d8d0;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -.035em;
+      margin: 12px 0 18px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: #d3dfe3;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      color: #b9c9d0;
+      font-size: .9rem;
+      margin-bottom: 25px;
+    }
+
+    .hero-photo {
+      width: 205px;
+      height: 235px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 105px 105px 18px 18px;
+      border: 4px solid rgba(255,255,255,.7);
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 17px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 7px;
+      text-decoration: none;
+      color: white;
+      font-size: .88rem;
+      font-weight: 650;
+      transition: background .2s, color .2s;
+    }
+
+    .button:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    .button.primary {
+      background: #e5c18b;
+      color: #182b3c;
+      border-color: #e5c18b;
+    }
+
+    .button.primary:hover {
+      background: #f2d5a8;
+    }
+
+    /* ---------------------------------
+       4. CREDENTIALS
+    --------------------------------- */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: -25px 25px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 19px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.3;
+    }
+
+    .stat span {
+      font-size: .84rem;
+    }
+
+    /* ---------------------------------
+       5. SECTIONS
+    --------------------------------- */
+
+    main section {
+      padding: 78px 0;
+      scroll-margin-top: 70px;
+    }
+
+    main section:nth-of-type(even) {
+      background: var(--surface-alt);
+      box-shadow: 0 0 0 100vmax var(--surface-alt);
+      clip-path: inset(0 -100vmax);
+    }
+
+    .about-copy {
+      max-width: 850px;
+    }
+
+    .about-copy p {
+      margin: 0 0 16px;
+    }
+
+    /* ---------------------------------
+       6. CARDS
+    --------------------------------- */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 23px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      margin: 9px 0 0;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    .card-meta {
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 17px;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 4px 10px;
+      font-size: .76rem;
+      font-weight: 650;
+      margin: 12px 4px 0 0;
+    }
+
+    .subsection {
+      margin-top: 60px;
+    }
+
+    .subsection h3 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    /* ---------------------------------
+       7. SKILLS
+    --------------------------------- */
+
+    .skill-group {
+      margin-bottom: 23px;
+    }
+
+    .skill-group h3 {
+      font-size: .98rem;
+      margin-bottom: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .chips li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 12px;
+      color: var(--text);
+      font-size: .86rem;
+    }
+
+    /* ---------------------------------
+       8. TIMELINE
+    --------------------------------- */
+
+    .timeline {
+      border-left: 2px solid var(--line);
+      margin-left: 9px;
+      padding-left: 27px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 29px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      left: -34px;
+      top: 8px;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    /* ---------------------------------
+       9. PUBLICATIONS AND TALKS
+    --------------------------------- */
+
+    .publication h3 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .publication h3 a:hover {
+      color: var(--accent);
+    }
+
+    .status {
+      display: inline-block;
+      font-size: .74rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      border-radius: 5px;
+      padding: 4px 9px;
+      margin-bottom: 10px;
+    }
+
+    .status.upcoming {
+      background: #f5e9cf;
+      color: #76501d;
+    }
+
+    .status.delivered {
+      background: #dceee8;
+      color: #205d4e;
+    }
+
+    /* ---------------------------------
+       10. CONTACT AND FOOTER
+    --------------------------------- */
+
+    .contact-panel {
+      background: var(--navy);
+      color: white;
+      padding: 40px;
+      border-radius: 17px;
+    }
+
+    .contact-panel h2 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+
+    .contact-panel p {
+      color: #d3dfe3;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ---------------------------------
+       11. RESPONSIVE DESIGN
+    --------------------------------- */
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        display: block;
+        padding: 12px 0 0;
+      }
+
+      .brand {
+        display: block;
+        margin-bottom: 7px;
+      }
+
+      .nav-links {
+        gap: 22px;
+      }
+
+      .nav-links a {
+        padding: 9px 0 12px;
+      }
+
+      .hero {
+        padding-top: 35px;
+      }
+
+      .hero-panel {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .hero-photo {
+        width: 145px;
+        height: 165px;
+        grid-row: 1;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        margin: -15px 10px 0;
+      }
+
+      .grid,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      main section {
+        padding: 55px 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 30px);
+      }
+
+      .hero-panel {
+        padding: 25px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .actions {
+        gap: 8px;
+      }
+
+      .button {
+        font-size: .82rem;
+        padding: 9px 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .contact-panel {
+        padding: 25px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      .site-nav,
+      .actions,
+      .contact-links {
+        display: none;
+      }
+
+      body {
+        background: white;
+        color: black;
+      }
+
+      main section {
+        display: block;
+        break-inside: avoid;
+      }
+
+      .hero-panel {
+        background: white;
+        color: black;
+        border: 1px solid #ddd;
+      }
+
+      .hero-description,
+      .hero-meta {
+        color: #333;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<nav><div class="wrap">
-  <a href="#about">Home</a><a href="#experience">Experience and Education</a><a href="#projects">Projects and Skills</a><a href="#publications">Publications</a><a href="#talks">Talks, Awards and Community</a><a href="#contact">Contact</a>
-</div></nav>
 
-<main class="wrap">
-<header>
-  <img class="photo" src="photo.jpg" alt="Deborah Adedigba" onerror="this.remove()">
-  <div class="intro">
-  <h1>Deborah Adetayo Adedigba</h1>
-  <p class="muted">Data Scientist at the Ministry of Defence · AI Researcher · Hampshire, England</p>
-  <div class="buttons">
-    <a href="https://github.com/DeborahAdedigba">GitHub</a>
-    <a href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/">LinkedIn</a>
-    <a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a>
-    <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a>
-    <a class="mail" href="#contact">Email me</a>
-    <a class="primary" href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a>
-  </div>
-  </div>
-</header>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">DEBORAH ADEDIGBA</a>
 
-<section id="about">
-  <h2>About me</h2>
-  <p>I'm a data scientist and published AI researcher who likes turning messy data into something people can actually use. I currently work at the Ministry of Defence, and outside work I research how AI can help with problems in health and beyond.</p>
-  <p>My route here started with economics at Obafemi Awolowo University, followed by financial analysis and operations work in Nigeria. There I saw how good data changes everyday decisions, from cutting reporting time to keeping customers coming back. That took me to Southampton for an MSc in Applied AI and Data Science, which I completed with Distinction.</p>
-  <p>My research focuses on deep learning for medical image analysis, including melanoma, tuberculosis and lung cancer. I've also published work on natural language processing, cryptocurrency forecasting, cloud scheduling and public health. I care about explainable AI, because a high score means little if people can't tell when to trust the model.</p>
-  <p>I enjoy sharing what I learn. I speak at events, review papers for journals, mentor people finding their way into tech and research, and help organise the codebar Solent chapter.</p>
-  <div class="stats">
-    <a href="#publications"><strong>8</strong>publications</a>
-    <a href="#projects"><strong>4</strong>code projects</a>
-    <a href="#talks"><strong>9</strong>talks, delivered and upcoming</a>
-    <a href="#talks"><strong>2</strong>research awards</a>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="grid two">
-    <div class="card">
-      <h3>Automated Melanoma Detection System</h3>
-      <p class="tag">January 2025 · TensorFlow, Keras, OpenCV, Streamlit</p>
-      <p>Combines ResNet50, VGG16 and EfficientNetB4 with U-Net lesion segmentation, in an app that classifies skin images in real time.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Melanoma-Detection_App" class="btn">View code on GitHub</a></p>
-    </div>
-    <div class="card">
-      <h3>Public Health Analytics Dashboard</h3>
-      <p class="tag">May 2024 · Python, ensemble models</p>
-      <p>Predictive modelling of alcohol-related mortality, with visualisations to explore the patterns.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Alcohol_Deaths_Analysis" class="btn">View code on GitHub</a></p>
-    </div>
-    <div class="card">
-      <h3>Soligence: Cryptocurrency Price Prediction</h3>
-      <p class="tag">March 2024 · Matplotlib, Seaborn</p>
-      <p>Regression and time-series forecasting of cryptocurrency prices, presented through visual dashboards.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Soligence_App" class="btn">View code on GitHub</a></p>
-    </div>
-    <div class="card">
-      <h3>NLP Chatbot</h3>
-      <p class="tag">December 2023 · TensorFlow, Tkinter</p>
-      <p>A conversational assistant with a desktop interface that reached 92% intent accuracy.</p>
-      <p><a href="https://github.com/DeborahAdedigba/Michade-Chatbot" class="btn">View code on GitHub</a></p>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#talks">Talks</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
-<div class="sub" id="skills-part">
-  <h2>Skills</h2>
-  <h4>AI and machine learning</h4>
-  <ul class="chips g1"><li>CNNs</li><li>Vision Transformers</li><li>U-Net</li><li>Transfer learning</li><li>Ensembles</li><li>NLP</li><li>Explainable AI</li><li>Time series</li><li>Classification</li><li>Regression</li></ul>
-  <h4>Programming</h4>
-  <ul class="chips g2"><li>Python</li><li>R</li><li>SQL</li><li>Git</li><li>GitHub</li></ul>
-  <h4>Python libraries</h4>
-  <ul class="chips g3"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>pandas</li><li>NumPy</li></ul>
-  <h4>Data visualisation and apps</h4>
-  <ul class="chips g4"><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
-  <h4>Research methods</h4>
-  <ul class="chips g5"><li>Experimental design</li><li>Model evaluation</li><li>Cross-validation</li><li>Jupyter</li></ul>
-</div>
-</section>
+</nav>
 
-<section id="publications">
-  <h2>Publications</h2>
-  <p><a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Deborah-Adedigba">ResearchGate</a></p>
-  <h4>Medical imaging</h4>
-  <div class="card">
-    <h3><a href="https://journal.uthm.edu.my/index.php/jscdm/article/view/23538">Transformer-Based Ensemble Learning for Robust Multi-Class Melanoma Classification</a></h3>
-    <p class="tag">Journal of Soft Computing and Data Mining, 2026 · First author</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://pure.solent.ac.uk/en/publications/deep-learning-based-automatic-detection-and-diagnosis-of-tubercul/">Deep Learning-Based Automatic Detection and Diagnosis of Tuberculosis from Chest X-ray Images: A Comprehensive Analysis</a></h3>
-    <p class="tag">Journal of Informatics and Web Engineering, 2026 · Co-author</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://doi.org/10.5220/0014497500005020">Efficient Deep Learning Framework for Tuberculosis Screening from Chest X-ray Images</a></h3>
-    <p class="tag">SITWE, SciTePress, 2026, pp. 10 to 16 · Co-author</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://pure.solent.ac.uk/en/publications/ensembling-vision-transformers-and-resnet-50-for-interpretable-lu/">Ensembling Vision Transformers and ResNet-50 for Interpretable Lung Cancer Diagnosis with Feature Fusion and XAI Techniques</a></h3>
-    <p class="tag">Journal of Imaging Informatics in Medicine, 2025 · Co-author</p>
-  </div>
+<main>
 
-  <h4>AI, NLP, finance and public health</h4>
-  <div class="card">
-    <h3><a href="https://link.springer.com/article/10.1007/s44564-026-00005-2">Hybridized Self-Adaptive Memetic Optimization for Green Cloud Scheduling Using Cross-Domain Adaptation</a></h3>
-    <p class="tag">Discover Informatics, 2026 · Co-author</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://pure.solent.ac.uk/en/publications/machine-learning-approaches-to-cryptocurrency-trading-optimizatio/">Machine Learning Approaches to Cryptocurrency Trading Optimization: A Comparative Analysis of Predictive Models</a></h3>
-    <p class="tag">Discover Artificial Intelligence, 2025 · First author</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://pure.solent.ac.uk/en/publications/context-aware-personalized-news-delivery-through-efficient-text-c/">Context-Aware Personalized News Delivery Through Efficient Text Classification of Sinhalese News Articles</a></h3>
-    <p class="tag">International Journal of Information Technology, 2025 · Co-author</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://pure.solent.ac.uk/en/publications/a-comprehensive-analysis-of-alcohol-attributed-mortality-in-the-u/">A Comprehensive Analysis of Alcohol-Attributed Mortality in the United States</a></h3>
-    <p class="tag">ICCDA 2024, IEEE · First author</p>
-  </div>
-</section>
+  <!-- HOME -->
 
-<section id="experience">
-  <h2>Experience</h2>
-  <div class="card">
-    <h3>Data Scientist, Ministry of Defence</h3>
-    <p class="tag">January 2026 to present · UK</p>
-    <ul>
-      <li>Build data pipelines, data models and dashboards that support decision-making.</li>
-      <li>Work with stakeholders to understand requirements and turn them into useful analytical products.</li>
-      <li>Apply quality assurance, data protection and documentation standards, and explain results to technical and non-technical audiences.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>Data Analytics Intern, Kinetic</h3>
-    <p class="tag">October 2024 to March 2025 · Canada (remote)</p>
-    <ul>
-      <li>Developed and improved end-to-end data pipelines in Python and SQL.</li>
-      <li>Built interactive Power BI and Tableau dashboards.</li>
-      <li>Used exploratory analysis to identify behavioural trends that informed business strategy.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>Graduate Researcher, Solent University</h3>
-    <p class="tag">September 2024 to March 2025</p>
-    <ul>
-      <li>Led independent research on melanoma detection using deep learning and transfer learning.</li>
-      <li>Evaluated models on the ISIC and PH2 datasets, using SMOTE and augmentation to address class imbalance.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>Duty Manager and Sales Assistant, Matalan</h3>
-    <p class="tag">October 2023 to January 2026 · Southampton</p>
-    <p>Supervised retail operations and coordinated staff alongside postgraduate study and research.</p>
-  </div>
-  <div class="card">
-    <h3>Operations and Supply Chain Manager, Mich-ade Farms</h3>
-    <p class="tag">February 2022 to August 2023 · Nigeria</p>
-    <ul>
-      <li>Improved production and delivery processes, raising operational efficiency by 20%.</li>
-      <li>Analysed customer data, contributing to a 10% rise in repeat business.</li>
-      <li>Set up a framework to track sales across product segments.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>Financial Data Analyst, Mich-ade Farms</h3>
-    <p class="tag">September 2018 to February 2022 · Nigeria</p>
-    <ul>
-      <li>Analysed financial performance, improving cost efficiency by 15%.</li>
-      <li>Automated reporting with Python and Tableau, cutting reporting time by 20%.</li>
-    </ul>
-  </div>
-<div class="sub" id="education-part">
-  <h2>Education</h2>
-  <div class="card">
-    <h3>MSc Applied AI and Data Science, Distinction</h3>
-    <p class="tag">Solent University, Southampton · September 2023 to March 2025</p>
-    <p>Office for Students scholarship award. Dissertation: <em>Automated Skin Lesion Analysis for Early Melanoma Detection: A Computer Vision Approach</em>.</p>
-    <p>Modules included deep learning, machine learning and data mining, computer vision, applied AI in business, and advanced analytics and visualisation.</p>
-  </div>
-  <div class="card">
-    <h3>BSc Economics</h3>
-    <p class="tag">Obafemi Awolowo University, Nigeria · September 2015 to July 2019</p>
-  </div>
-</div>
-</section>
+  <section class="hero" id="home">
+    <div class="container">
 
-<section id="talks">
-  <h2>Talks</h2>
-  <h4>Coming up</h4>
-  <div class="card"><h3>Who Shapes the Future of AI? Women, Innovation and Technical Leadership</h3><p class="tag">Invited speaker, Utiva Women in AI (virtual), 22 December 2026</p></div>
-  <div class="card"><h3>Who Is AI Built For? Women, Representation, and Trust in Healthcare AI</h3><p class="tag">GatherVerse SHE Summit, January 2027</p></div>
-  <div class="card"><h3>What Never Makes It Into the Data: AI, Human Knowledge and the Risk of Repeating Ourselves</h3><p class="tag">GatherVerse AI Summit, February 2027</p></div>
-  <h4>Delivered</h4>
-  <div class="card"><h3>Before You Trust the Model: Five Questions from Medical AI That Apply to Any AI System</h3><p class="tag">Claude Operators Summit London, 19 November 2026</p></div>
-  <div class="card"><h3>The Dashboard Nobody Used: What It Teaches Us About Leading People, Not Tools</h3><p class="tag">Lead Africa Tech Summit 2026, Data Fellow</p><p><a href="https://www.youtube.com/live/XPFTL7xAbTE">Watch the recording</a></p></div>
-  <div class="card"><h3>Research to Reliable ML: Lessons from a Deep Learning Pipeline for Skin Lesion Classification</h3><p class="tag">CONF42 MLOps 2026</p><p><a href="https://youtu.be/GKQtjvIcp-M">Watch the recording</a></p></div>
-  <div class="card"><h3>AI for tuberculosis diagnosis</h3><p class="tag">SITWE 2025</p></div>
-  <div class="card"><h3>AI for early melanoma detection</h3><p class="tag">BCSWomen Lovelace Colloquium, University of Glasgow, April 2025 (poster)</p></div>
-  <div class="card"><h3>Alcohol-attributed mortality in the United States</h3><p class="tag">ICCDA 2024</p></div>
-<div class="sub" id="awards-part">
-  <h2>Awards</h2>
-  <div class="grid">
-    <div class="card"><h3>Best Paper Award</h3><p class="tag">SITWE 2025, tuberculosis detection research</p></div>
-    <div class="card"><h3>Joint 2nd Place, MSc category</h3><p class="tag">BCSWomen Lovelace Colloquium, University of Glasgow, April 2025</p></div>
-  </div>
-</div>
-<div class="sub" id="community-part">
-  <h2>Community and leadership</h2>
-  <div class="grid">
-    <div class="card"><h3>Organiser</h3><ul class="chips g1"><li>codebar Solent chapter</li></ul></div>
-    <div class="card"><h3>Mentor</h3><ul class="chips g2"><li>RTC</li><li>WiDS Worldwide</li><li>AI Mentorship Programme</li></ul></div>
-    <div class="card"><h3>Peer reviewer</h3><p class="tag">7 reviews for Springer Nature and Elsevier</p><ul class="chips g3"><li>Scientific Reports</li><li>Systems and Soft Computing</li><li>Cluster Computing</li><li>+2 more journals</li></ul></div>
-    <div class="card"><h3>Judge</h3><ul class="chips g4"><li>SCUDEM</li><li>open//Build 2026 hackathon</li></ul></div>
-    <div class="card"><h3>Course Representative</h3><ul class="chips g5"><li>Solent University MSc, 2023 to 2025</li></ul></div>
-    <div class="card"><h3>Conference Coordinator</h3><ul class="chips g1"><li>Economics Students’ Conference 2018 with 200+ attendees</li></ul></div>
-  </div>
-</div>
-</section>
+      <div class="hero-panel">
 
-<section id="contact">
-  <h2>Get in touch</h2>
-  <p>I'm happy to hear about research collaborations, speaking invitations and mentoring.</p>
-  <div class="grid two">
-    <a class="card link" href="#contact" data-mail><h3>Email me</h3><p class="tag">Opens your email app</p></a>
-    <a class="card link" href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/"><h3>LinkedIn</h3><p class="tag">Connect with me</p></a>
-    <a class="card link" href="https://github.com/DeborahAdedigba"><h3>GitHub</h3><p class="tag">Browse my code</p></a>
-    <a class="card link" href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en"><h3>Google Scholar</h3><p class="tag">Publications and citations</p></a>
-    <a class="card link" href="https://www.researchgate.net/profile/Deborah-Adedigba"><h3>ResearchGate</h3><p class="tag">Research profile</p></a>
-    <a class="card link" href="cv.pdf" download="Deborah_Adedigba_CV.pdf"><h3>Download CV</h3><p class="tag">PDF</p></a>
-  </div>
-</section>
+        <div>
+          <p class="eyebrow">Data Scientist · AI Researcher</p>
 
-<footer class="muted">The views on this site are my own and do not represent my employer.</footer>
+          <h1>Deborah Adetayo Adedigba</h1>
+
+          <p class="hero-description">
+            Exploring the intersection of data science, applied artificial intelligence and research to develop meaningful solutions to real-world problems.
+          </p>
+
+          <p class="hero-meta">
+            Data Scientist, Ministry of Defence · Hampshire, England
+          </p>
+
+          <div class="actions">
+            <a class="button primary" href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a>
+            <a class="button" href="#projects">Explore my work</a>
+            <a class="button" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <img
+          class="hero-photo"
+          src="photo.jpg"
+          alt="Portrait of Deborah Adetayo Adedigba"
+          onerror="this.style.display='none'"
+        >
+
+      </div>
+
+      <div class="stats">
+
+        <a class="stat" href="#research">
+          <strong>8</strong>
+          <span>Publications</span>
+        </a>
+
+        <a class="stat" href="#projects">
+          <strong>4</strong>
+          <span>Code projects</span>
+        </a>
+
+        <a class="stat" href="#talks">
+          <strong>9</strong>
+          <span>Speaking engagements</span>
+        </a>
+
+        <a class="stat" href="#recognition">
+          <strong>2</strong>
+          <span>Research awards</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">A little about me</span>
+        <h2>Where data meets meaningful impact.</h2>
+      </div>
+
+      <div class="about-copy">
+
+        <p>
+          I'm a data scientist and published AI researcher who enjoys turning complex data into insights and solutions people can actually use. I currently work at the Ministry of Defence, and outside work I research how AI can help address problems in healthcare and beyond.
+        </p>
+
+        <p>
+          My route here started with Economics at Obafemi Awolowo University, followed by financial analysis and operations work in Nigeria. There I saw how good data changes everyday decisions, from cutting reporting time to keeping customers coming back. That took me to Southampton for an MSc in Applied AI and Data Science, which I completed with Distinction.
+        </p>
+
+        <p>
+          My research focuses on deep learning for medical image analysis, including melanoma, tuberculosis and lung cancer. I've also published work on natural language processing, cryptocurrency forecasting, cloud scheduling and public health. I care about explainable AI, because a high score means little if people can't tell when to trust a model.
+        </p>
+
+        <p>
+          I enjoy sharing what I learn. I speak at events, review papers for journals, mentor people finding their way into tech and research, and help organise the codebar Solent chapter.
+        </p>
+
+      </div>
+
+      <div class="subsection">
+        <h3>Research interests</h3>
+
+        <ul class="chips">
+          <li>Medical AI</li>
+          <li>Computer Vision</li>
+          <li>Explainable AI</li>
+          <li>Responsible AI</li>
+          <li>Machine Learning</li>
+          <li>Natural Language Processing</li>
+          <li>AI Governance</li>
+          <li>Applied Analytics</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCE AND EDUCATION -->
+
+  <section id="experience">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Professional journey</span>
+        <h2>Experience and education</h2>
+        <p>My journey across data science, research, financial analysis and operational management.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <h3>Data Scientist · Ministry of Defence</h3>
+          <p class="card-meta">January 2026 – Present · United Kingdom</p>
+          <ul>
+            <li>Work with data, analytics and reporting to support organisational decision-making.</li>
+            <li>Engage stakeholders to understand requirements and develop useful analytical outputs.</li>
+            <li>Contribute to data quality, governance, documentation and evaluation activities.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Data Analytics Intern · Kinetic</h3>
+          <p class="card-meta">October 2024 – March 2025 · Canada (Remote)</p>
+          <ul>
+            <li>Developed and improved end-to-end data pipelines in Python and SQL.</li>
+            <li>Built interactive Power BI and Tableau dashboards.</li>
+            <li>Used exploratory analysis to identify behavioural trends that informed business strategy.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Graduate Researcher · Solent University</h3>
+          <p class="card-meta">September 2024 – March 2025</p>
+          <ul>
+            <li>Led independent research on melanoma detection using deep learning and transfer learning.</li>
+            <li>Evaluated models on the ISIC and PH2 datasets, using SMOTE and augmentation to address class imbalance.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Duty Manager and Sales Assistant · Matalan</h3>
+          <p class="card-meta">October 2023 – January 2026 · Southampton</p>
+          <p>Supervised retail operations and coordinated staff alongside postgraduate study and research.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Operations and Supply Chain Manager · Mich-ade Farms</h3>
+          <p class="card-meta">February 2022 – August 2023 · Nigeria</p>
+          <ul>
+            <li>Improved production and delivery processes, raising operational efficiency by 20%.</li>
+            <li>Analysed customer data, contributing to a 10% rise in repeat business.</li>
+            <li>Set up a framework to track sales across product segments.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Financial Data Analyst · Mich-ade Farms</h3>
+          <p class="card-meta">September 2018 – February 2022 · Nigeria</p>
+          <ul>
+            <li>Analysed financial performance, improving cost efficiency by 15%.</li>
+            <li>Automated reporting with Python and Tableau, cutting reporting time by 20%.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="subsection">
+        <h3>Education</h3>
+
+        <div class="grid">
+
+          <article class="card">
+            <h3>MSc Applied AI and Data Science</h3>
+            <span class="tag">Distinction</span>
+            <p class="card-meta">Solent University · 2023–2025</p>
+            <p>Office for Students scholarship award.</p>
+            <p>Dissertation: <em>Automated Skin Lesion Analysis for Early Melanoma Detection: A Computer Vision Approach.</em></p>
+            <p>Modules included deep learning, machine learning and data mining, computer vision, applied AI in business, and advanced analytics and visualisation.</p>
+          </article>
+
+          <article class="card">
+            <h3>BSc Economics</h3>
+            <p class="card-meta">Obafemi Awolowo University · 2015–2019</p>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Selected technical work</span>
+        <h2>Projects</h2>
+        <p>A selection of projects exploring machine learning, predictive analytics, computer vision and natural language processing.</p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <span class="eyebrow">Healthcare AI · Computer Vision</span>
+          <h3>Automated Melanoma Detection System</h3>
+          <p class="card-meta">January 2025 · TensorFlow, Keras, OpenCV, Streamlit</p>
+          <p>Combines ResNet50, VGG16 and EfficientNetB4 with U-Net lesion segmentation in an application that classifies skin images.</p>
+          <a class="card-link" href="https://github.com/DeborahAdedigba/Melanoma-Detection_App" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Public Health · Predictive Analytics</span>
+          <h3>Public Health Analytics Dashboard</h3>
+          <p class="card-meta">May 2024 · Python, Ensemble Models</p>
+          <p>Predictive modelling of alcohol-related mortality, with visualisations to explore the patterns.</p>
+          <a class="card-link" href="https://github.com/DeborahAdedigba/Alcohol_Deaths_Analysis" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Finance · Time Series</span>
+          <h3>Soligence: Cryptocurrency Price Prediction</h3>
+          <p class="card-meta">March 2024 · Matplotlib, Seaborn</p>
+          <p>Regression and time-series forecasting of cryptocurrency prices, presented through visual dashboards.</p>
+          <a class="card-link" href="https://github.com/DeborahAdedigba/Soligence_App" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">NLP · Conversational AI</span>
+          <h3>NLP Chatbot</h3>
+          <p class="card-meta">December 2023 · TensorFlow, Tkinter</p>
+          <p>A conversational assistant with a desktop interface that reached 92% intent accuracy.</p>
+          <a class="card-link" href="https://github.com/DeborahAdedigba/Michade-Chatbot" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+        </article>
+
+      </div>
+
+      <div class="subsection">
+        <h3>Technical skills</h3>
+
+        <div class="skill-group">
+          <h3>AI and machine learning</h3>
+          <ul class="chips">
+            <li>CNNs</li><li>Vision Transformers</li><li>U-Net</li>
+            <li>Transfer Learning</li><li>Ensemble Learning</li>
+            <li>NLP</li><li>Explainable AI</li><li>Time Series</li>
+            <li>Classification</li><li>Regression</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <ul class="chips">
+            <li>Python</li><li>R</li><li>SQL</li><li>Git</li><li>GitHub</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Libraries and frameworks</h3>
+          <ul class="chips">
+            <li>TensorFlow</li><li>Keras</li><li>PyTorch</li>
+            <li>scikit-learn</li><li>OpenCV</li>
+            <li>pandas</li><li>NumPy</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Analytics and visualisation</h3>
+          <ul class="chips">
+            <li>Power BI</li><li>Tableau</li><li>Matplotlib</li>
+            <li>Seaborn</li><li>Streamlit</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Research methods</h3>
+          <ul class="chips">
+            <li>Experimental Design</li><li>Model Evaluation</li>
+            <li>Cross-validation</li><li>Jupyter</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RESEARCH -->
+
+  <section id="research">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Academic contributions</span>
+        <h2>Research and publications</h2>
+        <p>Research across medical imaging, applied machine learning, NLP, finance and public health.</p>
+      </div>
+
+      <p>
+        <a href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+        ·
+        <a href="https://www.researchgate.net/profile/Deborah-Adedigba" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+      </p>
+
+      <div class="subsection">
+        <h3>Medical imaging</h3>
+
+        <div class="grid">
+
+          <article class="card publication">
+            <h3><a href="https://journal.uthm.edu.my/index.php/jscdm/article/view/23538" target="_blank" rel="noopener noreferrer">Transformer-Based Ensemble Learning for Robust Multi-Class Melanoma Classification</a></h3>
+            <p class="card-meta">Journal of Soft Computing and Data Mining, 2026 · First author</p>
+          </article>
+
+          <article class="card publication">
+            <h3><a href="https://pure.solent.ac.uk/en/publications/deep-learning-based-automatic-detection-and-diagnosis-of-tubercul/" target="_blank" rel="noopener noreferrer">Deep Learning-Based Automatic Detection and Diagnosis of Tuberculosis from Chest X-ray Images: A Comprehensive Analysis</a></h3>
+            <p class="card-meta">Journal of Informatics and Web Engineering, 2026 · Co-author</p>
+          </article>
+
+          <article class="card publication">
+            <h3><a href="https://doi.org/10.5220/0014497500005020" target="_blank" rel="noopener noreferrer">Efficient Deep Learning Framework for Tuberculosis Screening from Chest X-ray Images</a></h3>
+            <p class="card-meta">SITWE, SciTePress, 2026 · Co-author</p>
+          </article>
+
+          <article class="card publication">
+            <h3><a href="https://pure.solent.ac.uk/en/publications/ensembling-vision-transformers-and-resnet-50-for-interpretable-lu/" target="_blank" rel="noopener noreferrer">Ensembling Vision Transformers and ResNet-50 for Interpretable Lung Cancer Diagnosis with Feature Fusion and XAI Techniques</a></h3>
+            <p class="card-meta">Journal of Imaging Informatics in Medicine, 2025 · Co-author</p>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>AI, NLP, finance and public health</h3>
+
+        <div class="grid">
+
+          <article class="card publication">
+            <h3><a href="https://link.springer.com/article/10.1007/s44564-026-00005-2" target="_blank" rel="noopener noreferrer">Hybridized Self-Adaptive Memetic Optimization for Green Cloud Scheduling Using Cross-Domain Adaptation</a></h3>
+            <p class="card-meta">Discover Informatics, 2026 · Co-author</p>
+          </article>
+
+          <article class="card publication">
+            <h3><a href="https://pure.solent.ac.uk/en/publications/machine-learning-approaches-to-cryptocurrency-trading-optimizatio/" target="_blank" rel="noopener noreferrer">Machine Learning Approaches to Cryptocurrency Trading Optimization: A Comparative Analysis of Predictive Models</a></h3>
+            <p class="card-meta">Discover Artificial Intelligence, 2025 · First author</p>
+          </article>
+
+          <article class="card publication">
+            <h3><a href="https://pure.solent.ac.uk/en/publications/context-aware-personalized-news-delivery-through-efficient-text-c/" target="_blank" rel="noopener noreferrer">Context-Aware Personalized News Delivery Through Efficient Text Classification of Sinhalese News Articles</a></h3>
+            <p class="card-meta">International Journal of Information Technology, 2025 · Co-author</p>
+          </article>
+
+          <article class="card publication">
+            <h3><a href="https://pure.solent.ac.uk/en/publications/a-comprehensive-analysis-of-alcohol-attributed-mortality-in-the-u/" target="_blank" rel="noopener noreferrer">A Comprehensive Analysis of Alcohol-Attributed Mortality in the United States</a></h3>
+            <p class="card-meta">ICCDA 2024, IEEE · First author</p>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- TALKS AND RECOGNITION -->
+
+  <section id="talks">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Sharing knowledge</span>
+        <h2>Talks and speaking engagements</h2>
+        <p>Contributing to conversations around AI, research, technology leadership and responsible innovation.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Upcoming engagements</h3>
+
+        <div class="grid">
+
+          <article class="card">
+            <span class="status upcoming">Upcoming</span>
+            <h3>Who Shapes the Future of AI? Women, Innovation and Technical Leadership</h3>
+            <p class="card-meta">Utiva Women in AI · Virtual · 22 December 2026</p>
+          </article>
+
+          <article class="card">
+            <span class="status upcoming">Upcoming</span>
+            <h3>Who Is AI Built For? Women, Representation, and Trust in Healthcare AI</h3>
+            <p class="card-meta">GatherVerse SHE Summit · January 2027</p>
+          </article>
+
+          <article class="card">
+            <span class="status upcoming">Upcoming</span>
+            <h3>What Never Makes It Into the Data: AI, Human Knowledge and the Risk of Repeating Ourselves</h3>
+            <p class="card-meta">GatherVerse AI Summit · February 2027</p>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Delivered engagements</h3>
+
+        <div class="grid">
+
+          <article class="card">
+            <span class="status delivered">Delivered</span>
+            <h3>Before You Trust the Model: Five Questions from Medical AI That Apply to Any AI System</h3>
+            <p class="card-meta">Claude Operators Summit London · 19 November 2026</p>
+          </article>
+
+          <article class="card">
+            <span class="status delivered">Delivered</span>
+            <h3>The Dashboard Nobody Used: What It Teaches Us About Leading People, Not Tools</h3>
+            <p class="card-meta">Lead Africa Tech Summit 2026 · Data Fellow</p>
+            <a class="card-link" href="https://www.youtube.com/live/XPFTL7xAbTE" target="_blank" rel="noopener noreferrer">Watch recording ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="status delivered">Delivered</span>
+            <h3>Research to Reliable ML: Lessons from a Deep Learning Pipeline for Skin Lesion Classification</h3>
+            <p class="card-meta">CONF42 MLOps 2026</p>
+            <a class="card-link" href="https://youtu.be/GKQtjvIcp-M" target="_blank" rel="noopener noreferrer">Watch recording ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="status delivered">Delivered</span>
+            <h3>AI for Tuberculosis Diagnosis</h3>
+            <p class="card-meta">SITWE 2025</p>
+          </article>
+
+          <article class="card">
+            <span class="status delivered">Delivered</span>
+            <h3>AI for Early Melanoma Detection</h3>
+            <p class="card-meta">BCSWomen Lovelace Colloquium · University of Glasgow · April 2025 · Poster</p>
+          </article>
+
+          <article class="card">
+            <span class="status delivered">Delivered</span>
+            <h3>Alcohol-Attributed Mortality in the United States</h3>
+            <p class="card-meta">ICCDA 2024</p>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="subsection" id="recognition">
+        <h3>Awards and recognition</h3>
+
+        <div class="grid">
+
+          <article class="card">
+            <span class="eyebrow">Research recognition</span>
+            <h3>Best Paper Award</h3>
+            <p class="card-meta">SITWE 2025 · Tuberculosis detection research</p>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Research recognition</span>
+            <h3>Joint Second Place · MSc Category</h3>
+            <p class="card-meta">BCSWomen Lovelace Colloquium · University of Glasgow · April 2025</p>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Community and leadership</h3>
+
+        <div class="grid three">
+
+          <article class="card">
+            <h3>Organiser</h3>
+            <p>codebar Solent chapter</p>
+          </article>
+
+          <article class="card">
+            <h3>Mentor</h3>
+            <ul>
+              <li>RTC</li>
+              <li>WiDS Worldwide</li>
+              <li>AI Mentorship Programme</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Peer Reviewer</h3>
+            <p>Seven reviews for Springer Nature and Elsevier.</p>
+            <p class="card-meta">Scientific Reports, Systems and Soft Computing, Cluster Computing and others.</p>
+          </article>
+
+          <article class="card">
+            <h3>Judge</h3>
+            <ul>
+              <li>SCUDEM</li>
+              <li>open//Build 2026 hackathon</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Course Representative</h3>
+            <p>Solent University MSc · 2023–2025</p>
+          </article>
+
+          <article class="card">
+            <h3>Conference Coordinator</h3>
+            <p>Economics Students' Conference 2018 · 200+ attendees</p>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="contact-panel">
+
+        <span class="eyebrow">Let's connect</span>
+
+        <h2>Have a project or an idea in mind?</h2>
+
+        <p>
+          I'm happy to hear about research collaborations, speaking invitations, mentoring opportunities and conversations about applied AI.
+        </p>
+
+        <div class="contact-links">
+
+          <a class="button primary mail" href="#contact">Email me</a>
+
+          <a class="button" href="https://www.linkedin.com/in/deborah-adedigba-bb917314b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+          <a class="button" href="https://github.com/DeborahAdedigba" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+          <a class="button" href="https://scholar.google.co.uk/citations?user=p10Zj_QAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+
+          <a class="button" href="https://www.researchgate.net/profile/Deborah-Adedigba" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+
+          <a class="button" href="cv.pdf" download="Deborah_Adedigba_CV.pdf">Download CV</a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Deborah Adetayo Adedigba</span>
+    <span>The views expressed on this website are my own and do not represent my employer.</span>
+  </div>
+</footer>
+
 <script>
-  // Built here so the address is never written out on the page
-  var address = ['adedigbaheritage16', 'gmail.com'].join('@');
-  document.querySelectorAll('a.mail, a[data-mail]').forEach(function (a) { a.href = 'mailto:' + address; });
+  // Contact email
+  const emailAddress = [
+    'adedigbaheritage16',
+    'gmail.com'
+  ].join('@');
+
+  document.querySelectorAll('.mail').forEach(link => {
+    link.href = 'mailto:' + emailAddress;
+  });
+
+  // Dynamic copyright year
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+  // Highlight active navigation section
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observedSections = document.querySelectorAll('main section[id]');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const active = link.hash === '#' + entry.target.id;
+          link.classList.toggle('active', active);
+
+          if (active) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+    });
+  }, {
+    rootMargin: '-20% 0px -65% 0px',
+    threshold: 0
+  });
+
+  observedSections.forEach(section => observer.observe(section));
 </script>
-<script>
-  // Show one section at a time, chosen from the menu
-  var sections = document.querySelectorAll('main > section');
-  var links = document.querySelectorAll('nav a');
-  function showSection() {
-    var id = location.hash.slice(1);
-    if (!Array.prototype.some.call(sections, function (s) { return s.id === id; })) id = 'about';
-    sections.forEach(function (s) { s.classList.toggle('show', s.id === id); });
-    links.forEach(function (a) { a.classList.toggle('active', a.hash === '#' + id); });
-    document.body.classList.toggle('home', id === 'about');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
-  document.body.classList.add('tabs');
-  window.addEventListener('hashchange', showSection);
-  window.addEventListener('load', showSection);
-  showSection();
-</script>
+
 </body>
 </html>
